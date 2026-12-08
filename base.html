@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Predios Brasil · Bosa{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Sistema predial · Barrio Brasil, Bosa</h1>
+    <nav>
+      <a href="{{ url_for('buscar') }}">Buscar predios</a>
+      <a href="{{ url_for('nuevo') }}">Registrar predio</a>
+    </nav>
+  </header>
+  <main>
+    {% with mensajes = get_flashed_messages(with_categories=true) %}
+      {% for cat, msg in mensajes %}
+        <p class="aviso {{ cat }}">{{ msg }}</p>
+      {% endfor %}
+    {% endwith %}
+    {% block contenido %}{% endblock %}
+  </main>
+  <footer>Datos sintéticos con fines académicos. Sin información de propietarios.</footer>
+</body>
+</html>

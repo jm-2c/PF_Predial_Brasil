@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h2>Buscar por código o dirección</h2>
+<form method="get" action="{{ url_for('buscar') }}" class="busqueda">
+  <input type="text" name="q" value="{{ q }}" placeholder="Ej.: BR-M02-003 o Carrera 89" autofocus>
+  <button type="submit">Buscar</button>
+</form>
+
+<p class="conteo">{{ resultados|length }} predio(s) encontrado(s){% if q %} para «{{ q }}»{% endif %}.</p>
+
+{% if resultados %}
+<div class="tabla-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>Código</th><th>Dirección</th><th>Manzana</th><th>Uso</th>
+      <th class="num">Lote (m²)</th><th class="num">Construido (m²)</th>
+      <th>Vigencia</th><th class="num">Avalúo (COP)</th><th>Origen</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for r in resultados %}
+    <tr>
+      <td>{{ r.codigo_predio }}</td>
+      <td>{{ r.direccion }}</td>
+      <td>{{ r.codigo_manzana }}</td>
+      <td>{{ r.uso }}</td>
+      <td class="num">{{ "{:,.2f}".format(r.area_lote_m2) }}</td>
+      <td class="num">{{ "{:,.2f}".format(r.area_construida_m2) }}</td>
+      <td>{{ r.vigencia or "—" }}</td>
+      <td class="num">{% if r.valor_avaluo %}${{ "{:,.0f}".format(r.valor_avaluo) }}{% else %}—{% endif %}</td>
+      <td>{% if r.valor_avaluo %}{{ "Sintético" if r.es_sintetico else "Autorizado" }}{% else %}—{% endif %}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endif %}
+{% endblock %}

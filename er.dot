@@ -1,0 +1,69 @@
+digraph ER {
+  rankdir=LR; fontname="Helvetica"; nodesep=0.5; ranksep=0.9;
+  node [shape=plain, fontname="Helvetica", fontsize=10];
+  edge [fontname="Helvetica", fontsize=9, arrowhead=crow, arrowtail=tee, dir=both];
+
+  barrio [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#eaf2f8">
+    <tr><td bgcolor="#1f5f8b"><font color="white"><b>barrio</b></font></td></tr>
+    <tr><td align="left"><u>id_barrio</u> PK</td></tr>
+    <tr><td align="left">nombre</td></tr><tr><td align="left">localidad</td></tr>
+    <tr><td align="left">upz</td></tr><tr><td align="left">id_fuente FK</td></tr></table>>];
+
+  manzana [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#eaf2f8">
+    <tr><td bgcolor="#1f5f8b"><font color="white"><b>manzana</b></font></td></tr>
+    <tr><td align="left"><u>id_manzana</u> PK</td></tr>
+    <tr><td align="left">codigo_manzana (UQ)</td></tr>
+    <tr><td align="left">id_barrio FK</td></tr><tr><td align="left">id_fuente FK</td></tr></table>>];
+
+  predio [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#eaf2f8">
+    <tr><td bgcolor="#1f5f8b"><font color="white"><b>predio</b></font></td></tr>
+    <tr><td align="left"><u>id_predio</u> PK</td></tr>
+    <tr><td align="left">codigo_predio (UQ)</td></tr>
+    <tr><td align="left">direccion (UQ)</td></tr>
+    <tr><td align="left">area_lote_m2</td></tr><tr><td align="left">estrato</td></tr>
+    <tr><td align="left">id_manzana FK</td></tr><tr><td align="left">id_uso FK</td></tr>
+    <tr><td align="left">id_fuente FK</td></tr></table>>];
+
+  construccion [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#eaf2f8">
+    <tr><td bgcolor="#1f5f8b"><font color="white"><b>construccion</b></font></td></tr>
+    <tr><td align="left"><u>id_construccion</u> PK</td></tr>
+    <tr><td align="left">num_pisos</td></tr><tr><td align="left">area_construida_m2</td></tr>
+    <tr><td align="left">anio_construccion</td></tr>
+    <tr><td align="left">id_predio FK</td></tr><tr><td align="left">id_uso FK</td></tr>
+    <tr><td align="left">id_fuente FK</td></tr></table>>];
+
+  avaluo [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#eaf2f8">
+    <tr><td bgcolor="#1f5f8b"><font color="white"><b>avaluo_predio</b></font></td></tr>
+    <tr><td align="left"><u>id_avaluo</u> PK</td></tr>
+    <tr><td align="left">vigencia</td></tr><tr><td align="left">valor_avaluo</td></tr>
+    <tr><td align="left">es_sintetico</td></tr>
+    <tr><td align="left">id_predio FK (UQ con vigencia)</td></tr><tr><td align="left">id_fuente FK</td></tr></table>>];
+
+  indicador [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#fdf2e0">
+    <tr><td bgcolor="#b36b00"><font color="white"><b>indicador_manzana</b></font></td></tr>
+    <tr><td align="left"><u>id_indicador</u> PK</td></tr>
+    <tr><td align="left">vigencia</td></tr><tr><td align="left">mediana_avaluo</td></tr>
+    <tr><td align="left">num_predios_base</td></tr>
+    <tr><td align="left">id_manzana FK</td></tr><tr><td align="left">id_fuente FK</td></tr></table>>];
+
+  uso [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#eef6ea">
+    <tr><td bgcolor="#3b7d23"><font color="white"><b>uso</b></font></td></tr>
+    <tr><td align="left"><u>id_uso</u> PK</td></tr>
+    <tr><td align="left">nombre (UQ)</td></tr><tr><td align="left">descripcion</td></tr></table>>];
+
+  fuente [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#eef6ea">
+    <tr><td bgcolor="#3b7d23"><font color="white"><b>fuente</b></font></td></tr>
+    <tr><td align="left"><u>id_fuente</u> PK</td></tr>
+    <tr><td align="left">nombre (UQ)</td></tr><tr><td align="left">tipo</td></tr>
+    <tr><td align="left">url</td></tr><tr><td align="left">fecha_consulta</td></tr>
+    <tr><td align="left">observacion</td></tr></table>>];
+
+  barrio -> manzana [label="1 : N", taillabel="1", headlabel="N"];
+  manzana -> predio [label="1 : N"];
+  predio -> construccion [label="1 : N"];
+  predio -> avaluo [label="1 : N"];
+  manzana -> indicador [label="1 : N"];
+  uso -> predio [label="1 : N", style=dashed];
+  uso -> construccion [label="1 : N", style=dashed];
+  fuente -> avaluo [label="1 : N", style=dotted];
+}

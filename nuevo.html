@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h2>Registrar predio</h2>
+<form method="post" action="{{ url_for('nuevo') }}" class="formulario">
+  <label>Código del predio
+    <input type="text" name="codigo_predio" maxlength="25" required
+           value="{{ f.get('codigo_predio', '') }}" placeholder="BR-M01-007">
+  </label>
+  <label>Manzana
+    <select name="id_manzana" required>
+      {% for m in manzanas %}
+      <option value="{{ m.id_manzana }}" {% if f.get('id_manzana') == m.id_manzana|string %}selected{% endif %}>{{ m.codigo_manzana }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Dirección
+    <input type="text" name="direccion" maxlength="80" required
+           value="{{ f.get('direccion', '') }}" placeholder="Calle 65 Sur # 87-58">
+  </label>
+  <label>Uso
+    <select name="id_uso" required>
+      {% for u in usos %}
+      <option value="{{ u.id_uso }}" {% if f.get('id_uso') == u.id_uso|string %}selected{% endif %}>{{ u.nombre }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Área del lote (m²)
+    <input type="number" name="area_lote_m2" step="0.01" min="0.01" required
+           value="{{ f.get('area_lote_m2', '') }}">
+  </label>
+  <label>Estrato (opcional)
+    <input type="number" name="estrato" min="1" max="6" value="{{ f.get('estrato', '') }}">
+  </label>
+  <fieldset>
+    <legend>Avalúo sintético (opcional)</legend>
+    <label>Vigencia
+      <input type="number" name="vigencia" min="2000" max="2100" value="{{ f.get('vigencia', '') }}" placeholder="2026">
+    </label>
+    <label>Valor (COP)
+      <input type="number" name="valor_avaluo" min="1" step="1" value="{{ f.get('valor_avaluo', '') }}">
+    </label>
+  </fieldset>
+  <button type="submit">Guardar predio</button>
+</form>
+{% endblock %}
